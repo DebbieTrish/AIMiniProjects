@@ -15,15 +15,15 @@ There are **7 assignments** and **10 team members**. Heavy assignments (`Route p
 | # | Name | Reg. No. | Student No. | Assigned Task | Specific Scope | Status |
 |---:|---|---|---|---|---|---|
 | 1 | **AKASINGUZA DEBORAH** *(Lead / Repo Owner)* | `25/U/03318/EVE` | `2500703318` | **1. Foundations `[foundations]`** | Theory (Problems 1–3) & Programming (Problem 4a–4f) | **Completed** |
-| 2 | **MAYANJA JUDITH** | `25/U/28752/EVE` | `2500728752` | **2. Sentiment classification `[sentiment]`** | Theory & Programming (Problems 1–5) | Pending |
-| 3 | **GGUBYA GERALD** | `25/U/03370/EVE` | `2500703370` | **3. Route planning `[route]` (Part A)** | Theory & Programming (Problems 1–2: Grid City & Shortest Paths) | Pending |
-| 4 | **BUKENYA DANIEL** | `25/U/03359/EVE` | `2500703359` | **3. Route planning `[route]` (Part B)** | Theory & Programming (Problems 3–4: Waypoints & A* Heuristics) | Pending |
-| 5 | **WAMALA MACALVIN** | `25/U/29980/EVE` | `2500729980` | **4. Controlling mountaincar `[mountaincar]` (Part A)** | Theory & Programming (Problems 1–3: Value Iteration & Model-Based MC) | Pending |
-| 6 | **MADETE HECTOR** | `24/U/25933/EVE` | `2400725933` | **4. Controlling mountaincar `[mountaincar]` (Part B)** | Theory & Programming (Problems 4–5: Q-Learning, Fourier Features & Safe Exploration) | Pending |
-| 7 | **MARY MICHEAL ELIABA** | `25/X/03444/EVE` | `2500703444` | **5. Pac-Man `[pacman]`** | Theory & Programming (Problems 1–5: Minimax, Alpha-Beta, Expectimax, Evaluation & Alignment) | Pending |
-| 8 | **MUTATINA CLIFFORD** | `25/U/29978/EVE` | `2500729978` | **6. Bayesian Networks `[bayesian]` (Part A)** | Theory & Programming (Problems 1–2: Basic Bayes & Sampling — Forward, Rejection, Gibbs) | Pending |
-| 9 | **BAGONZA JULIUS** | `25/U/03352/EVE` | `2500703352` | **6. Bayesian Networks `[bayesian]` (Part B)** | Theory & Programming (Problems 3–4: MLE Estimation & EM Learning without Labels) | Pending |
-| 10 | **KATO CALVIN MUTEBILE** | `25/U/03405/EVE` | `2500703405` | **7. From Language to Logic `[logic]`** | Theory & Programming (Problems 1–7: Propositional, FOL, Liar, Ints, Semantics & Soundness) | Pending |
+| 2 | **MAYANJA JUDITH** | `25/U/28752/EVE` | `2500728752` | **2. Sentiment classification `[sentiment]`** | Theory & Programming (Problems 1–5) | **Completed** |
+| 3 | **GGUBYA GERALD** | `25/U/03370/EVE` | `2500703370` | **3. Route planning `[route]` (Part A)** | Theory & Programming (Problems 1–2: Grid City & Shortest Paths) | **Completed** |
+| 4 | **BUKENYA DANIEL** | `25/U/03359/EVE` | `2500703359` | **3. Route planning `[route]` (Part B)** | Theory & Programming (Problems 3–4: Waypoints & A* Heuristics) | **Completed** |
+| 5 | **WAMALA MACALVIN** | `25/U/29980/EVE` | `2500729980` | **4. Controlling mountaincar `[mountaincar]` (Part A)** | Theory & Programming (Problems 1–3: Value Iteration & Model-Based MC) | **Completed** |
+| 6 | **MADETE HECTOR** | `24/U/25933/EVE` | `2400725933` | **4. Controlling mountaincar `[mountaincar]` (Part B)** | Theory & Programming (Problems 4–5: Q-Learning, Fourier Features & Safe Exploration) | **Completed** |
+| 7 | **MARY MICHEAL ELIABA** | `25/X/03444/EVE` | `2500703444` | **5. Pac-Man `[pacman]`** | Theory & Programming (Problems 1–5: Minimax, Alpha-Beta, Expectimax, Evaluation & Alignment) | **Completed** |
+| 8 | **MUTATINA CLIFFORD** | `25/U/29978/EVE` | `2500729978` | **6. Bayesian Networks `[bayesian]` (Part A)** | Theory & Programming (Problems 1–2: Basic Bayes & Sampling — Forward, Rejection, Gibbs) | **Completed** |
+| 9 | **BAGONZA JULIUS** | `25/U/03352/EVE` | `2500703352` | **6. Bayesian Networks `[bayesian]` (Part B)** | Theory & Programming (Problems 3–4: MLE Estimation & EM Learning without Labels) | **Completed** |
+| 10 | **KATO CALVIN MUTEBILE** | `25/U/03405/EVE` | `2500703405` | **7. From Language to Logic `[logic]`** | Theory & Programming (Problems 1–7: Propositional, FOL, Liar, Ints, Semantics & Soundness) | **Completed** |
 
 ---
 
