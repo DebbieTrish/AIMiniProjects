@@ -2,6 +2,7 @@
 
 import os
 import runpy
+import signal
 import sys
 import types
 from pathlib import Path
@@ -56,10 +57,16 @@ def run_section_grader(hw_folder: str, namespace: Dict[str, Any], part: Optional
 
     old_argv = sys.argv[:]
     sys.argv = ["grader.py"] + ([part] if part else [])
+    added_alarm = False
+    if os.name == "nt" and not hasattr(signal, "alarm"):
+        signal.alarm = lambda *args, **kwargs: 0  # type: ignore[attr-defined]
+        added_alarm = True
     try:
         runpy.run_path(str(target_dir / "grader.py"), run_name="__main__")
     except SystemExit:
         pass
     finally:
+        if added_alarm and hasattr(signal, "alarm"):
+            delattr(signal, "alarm")
         sys.argv = old_argv
         os.chdir(REPO_ROOT)
