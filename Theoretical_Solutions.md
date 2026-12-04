@@ -77,8 +77,8 @@ Given $P(A \mid B) = P(B \mid A)$, $P(A \cup B) = \frac{1}{3}$, and $P(A \cap B)
 3. Hence $2P(A) = \frac{1}{3} + P(A \cap B) > \frac{1}{3} \implies P(A) > \frac{1}{6}$.
 
 #### 1f. Vector Gradient Computation
-For $f(\mathbf{w}) = \sum_{i=1}^n \sum_{j=1}^n \big((\mathbf{a}_i - \mathbf{b}_j)^\top \mathbf{w}\big)^2 + \frac{\lambda}{2}\mathbf{w}^\top \mathbf{w}$:
-$$\nabla f(\mathbf{w}) = 2\sum_{i=1}^n \sum_{j=1}^n \big((\mathbf{a}_i - \mathbf{b}_j)^\top \mathbf{w}\big)(\mathbf{a}_i - \mathbf{b}_j) + \lambda \mathbf{w}.$$
+For $f(\mathbf{w}) = \sum_{i=1}^n \;\sum_{j=1}^n \big((\mathbf{a}_i - \mathbf{b}_j)^\top \mathbf{w}\big)^2 + \frac{\lambda}{2}\mathbf{w}^\top \mathbf{w}$:
+$$\nabla f(\mathbf{w}) = 2\sum_{i=1}^n \;\sum_{j=1}^n \big((\mathbf{a}_i - \mathbf{b}_j)^\top \mathbf{w}\big)(\mathbf{a}_i - \mathbf{b}_j) + \lambda \mathbf{w}.$$
 
 ### Problem 2: Complexity
 - **2a (3 Rectangles on $n \times n$ Grid):** Each axis-aligned rectangle is specified by choosing an $x$-pair ($O(n^2)$ choices) and a $y$-pair ($O(n^2)$ choices), giving $O(n^4)$ choices per rectangle and $(O(n^4))^3 = O(n^{12})$ placements for $3$ rectangles.
@@ -180,7 +180,9 @@ Values around $n = 5$ to $n = 7$ produce the smallest validation error ($\approx
 
 #### 5c. Scaling Feature Dimensions
 - **Scaling ALL dimensions by a non-zero factor $c \neq 0$:** **YES**, we are guaranteed to retrieve the exact same clusters. Multiplying every vector and centroid by $c$ scales every squared Euclidean distance uniformly by $c^2 > 0$, preserving all argmin nearest-centroid assignments and linear centroid averages at every iteration.
-- **Scaling only CERTAIN dimensions:** **NO**, clusters can change. Counterexample: let $x_1=(0,0),\; x_2=(2,0),\; x_3=(0,3)$ with $K=2$ and initial centroids $\mu_1=(0,0),\; \mu_2=(2,0)$. Before scaling, $d^2(x_3,\mu_1)=9 < 13=d^2(x_3,\mu_2)$, and even if we test $x_3=(1,1)$ with $\mu_1=(0,0),\; \mu_2=(2,1)$: unscaled $d^2(x_3,\mu_1)=2 > 1=d^2(x_3,\mu_2)$ so $x_3$ joins cluster $2$; if we scale only the $y$-axis by $10$ so $x_1=(0,0), x_2=(2,0)$? Take $\mu_1=(0,0),\; \mu_2=(3,2),\; x_3=(2,1)$: unscaled $d^2(x_3,\mu_1)=5 > 2=d^2(x_3,\mu_2)$ ($x_3 \to 2$), whereas scaling only the $x$-axis by $10$ gives $\mu_1'=(0,0),\; \mu_2'=(30,2),\; x_3'=(20,1)$ where $d^2(x_3',\mu_1')=401 > 101=d^2(x_3',\mu_2')$, or scaling $y$ by $10$ gives $\mu_1'=(0,0),\; \mu_2'=(3,20),\; x_3'=(2,10)$ where $d^2(x_3',\mu_1')=104 < 101$? Try $x_3=(2,0.5),\; \mu_1=(0,0),\; \mu_2=(3,2)$: unscaled $d^2(x_3,\mu_1)=4.25 > 3.25=d^2(x_3,\mu_2)$ ($x_3 \to \mu_2$); scaling $y$ by $10$ gives $x_3'=(2,5),\; \mu_2'=(3,20)$ so $d^2(x_3',\mu_1')=29 < 226=d^2(x_3',\mu_2')$ ($x_3' \to \mu_1'$)!
+- **Scaling only CERTAIN dimensions:** **NO**, clusters can change. Counterexample: take $K=2$ on three points $A=(0,0)$, $B=(3,2)$, $C=(2, 0.5)$ with initial centroids $\mu_1=(0,0)$ and $\mu_2=(3,2)$:
+  - *Unscaled:* $d^2(C,\mu_1) = 4.25 > 3.25 = d^2(C,\mu_2)$, so Iteration 1 assigns $C \to \mu_2$, giving clusters $\{A\}$ and $\{B,C\}$ and updated centroids $\mu_1=(0,0)$, $\mu_2=(2.5, 1.25)$, which converge on Iteration 2 ($d^2(C,\mu_2)=0.8125 < 4.25$).
+  - *Scaling only the $y$-coordinate by $10$:* Points become $A'=(0,0)$, $B'=(3,20)$, $C'=(2,5)$ with scaled initial centroids $\mu_1'=(0,0)$, $\mu_2'=(3,20)$. Now $d^2(C',\mu_1') = 29 < 226 = d^2(C',\mu_2')$, so $C'$ joins $\mu_1'$, yielding final converged clusters $\{A,C\}$ and $\{B\}$ ($\mu_1'=(1, 2.5),\; \mu_2'=(3,20)$).
 
 ---
 
@@ -247,8 +249,9 @@ To solve an MDP with discount $\gamma < 1$ using a solver with $\gamma' = 1$ and
   and for the absorbing sink state $o$, $T'(o \mid o, a) = 1$ with $\text{Reward}'(o, a, o) = 0$ (so $V'_{\text{opt}}(o) = 0$).
 - **Rewards:** For $s \in \text{States}$:
   $$\text{Reward}'(s, a, s') = \text{Reward}(s, a, s') \;\;(s' \in \text{States}), \qquad \text{Reward}'(s, a, o) = \sum_{s'' \in \text{States}} T(s'' \mid s, a)\,\text{Reward}(s, a, s'').$$
-- **Verification:** With $\gamma' = 1$ and $V'_{\text{opt}}(o) = 0$, the Bellman optimality equation in the transformed MDP is:
-  $$V'_{\text{opt}}(s) = \max_a \left[\sum_{s' \in \text{States}} \gamma T(s'\mid s,a)\big(\text{Reward}(s,a,s') + V'_{\text{opt}}(s')\big) + (1-\gamma)\sum_{s'' \in \text{States}} T(s''\mid s,a)\text{Reward}(s,a,s'')\right] = \max_a \sum_{s' \in \text{States}} T(s'\mid s,a)\big(\text{Reward}(s,a,s') + \gamma V'_{\text{opt}}(s')\big),$$
+- **Verification:** With $\gamma' = 1$ and $V'_{\text{opt}}(o) = 0$, the Bellman optimality equation in the transformed MDP becomes:
+  $$V'_{\text{opt}}(s) = \max_a \left[\sum_{s' \in \text{States}} \gamma T(s'\mid s,a)\big(\text{Reward}(s,a,s') + V'_{\text{opt}}(s')\big) + (1-\gamma)\sum_{s'' \in \text{States}} T(s''\mid s,a)\text{Reward}(s,a,s'')\right]$$
+  $$= \max_a \sum_{s' \in \text{States}} T(s'\mid s,a)\big(\text{Reward}(s,a,s') + \gamma V'_{\text{opt}}(s')\big),$$
   which is identical to the Bellman optimality recurrence of the original MDP, so $V'_{\text{opt}}(s) = V_{\text{opt}}(s)$ for all $s \in \text{States}$.
 
 ### Problem 3: Value Iteration on Mountain Car (Macalvin)
@@ -310,7 +313,7 @@ $$V_{\text{exptmax}}(s, d) = \begin{cases}
 - **1b. Joint Probability:**
   $$\mathbb{P}(\text{Rain}, \text{Sprinkler}, \text{WetGrass}) = p(\text{Rain})\,p(\text{Sprinkler})\,p(\text{WetGrass} \mid \text{Rain}, \text{Sprinkler}).$$
 - **1c. Marginal $\mathbb{P}(\text{WetGrass})$:**
-  $$\mathbb{P}(\text{WetGrass}) = \sum_{r \in \{T,F\}} \sum_{s \in \{T,F\}} p(\text{Rain}=r)\,p(\text{Sprinkler}=s)\,p(\text{WetGrass} \mid \text{Rain}=r, \text{Sprinkler}=s).$$
+  $$\mathbb{P}(\text{WetGrass}) = \sum_{r \in \{T,F\}} \;\sum_{s \in \{T,F\}} p(\text{Rain}=r)\,p(\text{Sprinkler}=s)\,p(\text{WetGrass} \mid \text{Rain}=r, \text{Sprinkler}=s).$$
 - **1d. Probability it rained, sprinklers are on, grass is not wet:**
   $$p(\text{Rain}=T)\,p(\text{Sprinkler}=T)\,(1 - p(\text{WetGrass}=T \mid T, T)) = 0.2 \times 0.5 \times (1 - 0.9) = \mathbf{0.01}.$$
 - **1e. Independence Claims:**
